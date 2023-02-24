@@ -3,8 +3,25 @@ After reading through the [README.md](https://github.com/cumc-dbmi/cehr-bert#rea
 
 ***
 # Step 1: Data Engineering
-
 ![cehrbert-architecture-CEHR-BERT Data Engineering drawio](https://user-images.githubusercontent.com/36078824/221196009-4b5eb0d9-367b-42d2-afb1-69334a6f48c8.svg)
+
+To test your own model, the 1st step is the data engineering process which contains 5 parts: cohort builder, prediction task builder, model selection, pre-training data generation, sequence data generation. 
+
+## Prediction Task Builder
+<img width="917" alt="image" src="https://user-images.githubusercontent.com/36078824/221267676-22fbe3a5-e020-4a60-b557-310a8498b2ef.png">
+
+A prediction task can be phrased as the following, “among a particular group of people, who will go on and experience some event”. One can think of this problem as defining a target cohort that represents the initial group of people, and an outcome cohort that represents the subset of the initial group who will experience a particular event, e.g. among the type 2 diabetes patients, who will go on and develop
+heart failure. Both target and outcome cohorts can be defined as a group of people who satisfy certain inclusion criteria for a certain period of time. Typically, a cohort definition includes a cohort entry event and a set of inclusion criteria (an exclusion criterion
+can be thought of as an inclusion criterion with 0 occurrence). Specifically, the cohort entry event defines the index date, at which the patients enter the cohort, and the inclusion criteria add more constraints to the cohort if applicable, such as the requirements
+of certain diagnosis, medications, procedures or temporal relationships among criteria, and etc. In addition, a prediction window needs to be specified for generating the ground truth labels for the given target and outcome cohorts, if the outcome index date falls between the index date of the target cohort and the prediction window, we will declare the case to be positive, and otherwise negative.
+
+
+## Model Selection
+After defining your target and outcome cohort, you can choose which type of models you want to train on either sequence based BERT models including CEHR-BERT, MedBERT and BEHRT or frequency based models, such as Logistic Regression and XGBoost.
+
+## Pre-training Data Generation
+This step is to use the sequence representation method to generate your patient sequence and feed into the model. 
+
 
 # Step 2: BERT Pre-training
 
