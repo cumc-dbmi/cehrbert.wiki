@@ -4,7 +4,7 @@ After reading through the [README.md](https://github.com/cumc-dbmi/cehr-bert#rea
 ***
 # Step 1: Data Engineering
 
-![cehrbert-architecture-CEHR-BERT Data Engineering drawio](https://user-images.githubusercontent.com/36078824/221070782-30cf5151-1cfa-4de7-af71-ce3f9ed402c4.svg)
+![cehrbert-architecture-CEHR-BERT Data Engineering drawio](https://user-images.githubusercontent.com/36078824/221196009-4b5eb0d9-367b-42d2-afb1-69334a6f48c8.svg)
 
 # Step 2: BERT Pre-training
 
