@@ -14,6 +14,7 @@ A prediction task can be phrased as the following, “among a particular group o
 heart failure. Both target and outcome cohorts can be defined as a group of people who satisfy certain inclusion criteria for a certain period of time. Typically, a cohort definition includes a cohort entry event and a set of inclusion criteria (an exclusion criterion
 can be thought of as an inclusion criterion with 0 occurrence). Specifically, the cohort entry event defines the index date, at which the patients enter the cohort, and the inclusion criteria add more constraints to the cohort if applicable, such as the requirements
 of certain diagnosis, medications, procedures or temporal relationships among criteria, and etc. In addition, a prediction window needs to be specified for generating the ground truth labels for the given target and outcome cohorts, if the outcome index date falls between the index date of the target cohort and the prediction window, we will declare the case to be positive, and otherwise negative.
+
 You can refer to this [Type 2 Diabetes Mellitus](https://github.com/cumc-dbmi/cehr-bert/blob/0009e62d2b119ee12d06a9f908b61a0d962c2137/spark_apps/cohorts/type_two_diabietes.py) to create individual cohorts. Then you can mix and match two cohorts as your target and outcome cohorts.
 
 
